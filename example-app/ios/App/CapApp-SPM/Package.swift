@@ -13,7 +13,7 @@ let package = Package(
     dependencies: [
         .package(name: "capacitor-ios", path: "../../../node_modules/@capacitor/ios"),
         .package(name: "CapacitorGoogleMaps", path: "../../../node_modules/@capacitor/google-maps"),
-        .package(name: "CapacitorPluginAppleMaps", path: "../../../..")
+        .package(name: "CapacitorPluginAppleMaps", path: "../../../node_modules/capacitor-plugin-apple-maps")
     ],
     targets: [
         .target(

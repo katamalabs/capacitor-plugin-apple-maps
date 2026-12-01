@@ -7,6 +7,8 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
+    "plugin:refresh": "rm -rf node_modules/capacitor-plugin-apple-maps && npm install --no-audit --no-fund",
+    "prebuild": "npm run plugin:refresh",
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
