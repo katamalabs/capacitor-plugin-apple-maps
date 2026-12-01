@@ -60,12 +60,12 @@ cat > package.json <<EOF
   "name": "apple-maps-consumer",
   "private": true,
   "dependencies": {
-    "@capacitor/core": "^8.0.0",
-    "@capacitor/ios": "^8.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
     "capacitor-plugin-apple-maps": "file:${TARBALL}"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.0.0",
+    "@capacitor/cli": "^9.0.0",
     "typescript": "^5.0.0"
   }
 }

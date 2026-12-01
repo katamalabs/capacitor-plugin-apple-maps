@@ -22,8 +22,8 @@ Maps and Android/web to Google Maps** behind one thin abstraction.
   rejects with `unavailable` - the host app is expected to use another provider
   on those platforms.
 - **No external dependencies.** Uses the system `MapKit` framework; the only SPM
-  dependency is `capacitor-swift-pm`.
-- Requires **iOS 15+** (matches the Capacitor 8 baseline).
+  dependency is Capacitor itself (`ionic-team/capacitor`).
+- Requires **iOS 16+** and Capacitor 9 (matches the Capacitor 9 baseline).
 
 ## Features
 

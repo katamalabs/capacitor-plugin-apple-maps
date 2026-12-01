@@ -6,6 +6,9 @@ const base = require('@ionic/swiftlint-config');
 // for the geometry the plugin exchanges with JS. Everything else stays on base.
 module.exports = {
   ...base,
+  // Since Capacitor 9 the SPM dependency is the Capacitor source repo (not a
+  // binary package), so its checkout under `.build/` would otherwise be linted.
+  excluded: [...base.excluded, '${PWD}/.build'],
   // `unused_import` only runs under `swiftlint analyze`; the base lists it in
   // `opt_in_rules`, which makes `swiftlint lint` print a placement note. Move it
   // to `analyzer_rules` so a plain lint run is silent.

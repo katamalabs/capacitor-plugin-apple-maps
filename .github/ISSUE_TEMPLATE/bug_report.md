@@ -28,7 +28,7 @@ If applicable, add screenshots to help explain your problem.
 **Environment (please complete the following information):**
 
 - Plugin version: [e.g. 0.2.0]
-- Capacitor version: [e.g. 8.0.0]
+- Capacitor version: [e.g. 9.0.0]
 - iOS version: [e.g. 17.5]
 - Device: [e.g. iPhone 15, simulator]
 
