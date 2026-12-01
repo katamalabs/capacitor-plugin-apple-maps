@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0]
+
+Capacitor 9 support. There are no API changes. Apps on Capacitor 8 should stay
+on 1.x.
+
+### Changed
+
+- **BREAKING: Requires Capacitor 9 and iOS 16+.** The `@capacitor/core` peer
+  dependency is now `>=9.0.0`, and the iOS deployment target goes from 15.0 to
+  16.0 (podspec and `Package.swift`). The SPM dependency moves from
+  `capacitor-swift-pm` to `https://github.com/ionic-team/capacitor.git`
+  (`from: "9.0.0"`), and the unused `Cordova` product is gone.
+- **Example app migrated to Capacitor 9** (via `npx cap migrate`), including
+  `@capacitor/google-maps` 9.0.1. The iOS app now starts from a SwiftUI `App`
+  with a UIScene, and the Android project moves to Gradle 9 and AGP 9.4.1.
+
 ## [1.0.0]
 
 First stable release. The public API — the `AppleMap` wrapper and the keyless
