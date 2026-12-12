@@ -53,7 +53,7 @@
     "test:smoke": "bash scripts/test-example-smoke.sh",
     "lint": "npm run eslint && npm run prettier -- --check && npm run swiftlint -- lint",
     "fmt": "npm run eslint -- --fix && npm run prettier -- --write && npm run swiftlint -- --fix --format",
-    "eslint": "eslint . --ext ts",
+    "eslint": "eslint",
     "prettier": "prettier \"**/*.{css,html,ts,js}\" \"!example-app/**\" \"!dist/**\" \"!node_modules/**\"",
     "swiftlint": "node-swiftlint",
     "docgen": "docgen --api CapacitorAppleMapsPlugin --output-readme README.md --output-json dist/docs.json",
@@ -67,30 +67,27 @@
     "contributors:generate": "all-contributors generate"
   },
   "devDependencies": {
-    "@capacitor/core": "^9.0.0",
+    "@capacitor/core": "^9.2.0",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^9.0.0",
-    "@ionic/eslint-config": "^0.4.0",
+    "@capacitor/ios": "^9.2.0",
+    "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
-    "all-contributors-cli": "^6.26.1",
-    "eslint": "^8.57.1",
-    "marked": "^18.0.11",
+    "all-contributors-cli": "^7.0.4",
+    "eslint": "^10.17.0",
+    "marked": "^18.4.1",
     "np": "^12.0.1",
-    "prettier": "^3.6.2",
+    "prettier": "^3.10.2",
     "rimraf": "^6.1.0",
-    "rollup": "^4.53.2",
+    "rollup": "^4.70.2",
     "swiftlint": "^2.0.0",
-    "typescript": "^5.9.3",
-    "vitest": "^5.0.2"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@capacitor/core": ">=9.0.0"
   },
   "prettier": "@ionic/prettier-config",
-  "eslintConfig": {
-    "extends": "@ionic/eslint-config/recommended"
-  },
   "capacitor": {
     "ios": {
       "src": "ios"
