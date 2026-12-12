@@ -652,6 +652,11 @@ export interface CapacitorAppleMapsPlugin {
    * `maxDistanceKm` to drop results farther than that from the region center
    * (e.g. a US ZIP that also exists abroad), and `limit` to cap the count.
    *
+   * On its own `region` only biases MapKit, which can still answer near the
+   * device's location. When `maxDistanceKm` is also given, iOS 18+ requires
+   * results to fall inside `region`, so a nearby match is not crowded out by
+   * far-away ones. Earlier iOS versions keep the region as a bias.
+   *
    * Resolves `[]` when nothing matches. Rejects with code `OPERATION_FAILED`
    * when MapKit could not answer - offline, throttled or a server error - so a
    * failed search is never mistaken for an empty one.

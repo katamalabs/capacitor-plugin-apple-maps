@@ -5,6 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1]
+
+### Fixed
+
+- **`searchPlaces` stays inside `region` when `maxDistanceKm` is given (iOS
+  18+).** MapKit treats a search region as a hint and could answer near the
+  device's location instead, so the distance filter dropped every result and
+  the search came back empty. The region is now a hard bound in that case
+  (`MKLocalSearch.Request.regionPriority = .required`). Without
+  `maxDistanceKm`, and on iOS 16-17, the region still only biases results.
+
+### Changed
+
+- Development dependencies updated: ESLint 10 with a flat
+  `eslint.config.cjs` (`@ionic/eslint-config` 0.5), TypeScript 6, and Capacitor
+  9.2.0 for development and the example app. The published peer range is
+  unchanged.
+
 ## [2.0.0]
 
 Capacitor 9 support. There are no API changes. Apps on Capacitor 8 should stay

@@ -24,6 +24,30 @@ private func parseRegion(_ region: JSObject?) -> (region: MKCoordinateRegion, ce
     )
 }
 
+/// Whether a `places` search must stay inside its region. A region alone only
+/// biases MapKit, which may still answer near the device - tens of kilometres
+/// away - and then `maxDistanceKm` filters every result out. A caller that gives
+/// a distance limit wants results in that area, so the region becomes a hard
+/// bound. Without a limit the region stays a hint, as before.
+@available(iOS 18.0, *)
+func placesRegionPriority(maxDistanceKm: Double?) -> MKLocalSearchRegionPriority {
+    guard let maxKm = maxDistanceKm, maxKm > 0 else { return .default }
+    return .required
+}
+
+/// The `MKLocalSearch` request for a `places` call, and the center its
+/// `maxDistanceKm` filter measures from (nil when no region was given).
+private func placesRequest(query: String, region: JSObject?, maxDistanceKm: Double?) -> (MKLocalSearch.Request, CLLocation?) {
+    let request = MKLocalSearch.Request()
+    request.naturalLanguageQuery = query
+    guard let parsed = parseRegion(region) else { return (request, nil) }
+    request.region = parsed.region
+    if #available(iOS 18.0, *) {
+        request.regionPriority = placesRegionPriority(maxDistanceKm: maxDistanceKm)
+    }
+    return (request, parsed.center)
+}
+
 /// The error a finished `MKLocalSearch` should reject with, or nil when it should
 /// resolve. "No matches" arrives as `MKError.placemarkNotFound`, and that is an
 /// answer - an empty list - not a failure. Anything else (offline, throttled,
@@ -189,15 +213,7 @@ class SearchService: NSObject, MKLocalSearchCompleterDelegate {
         DispatchQueue.main.async {
             self.currentSearch?.cancel()
 
-            let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = query
-
-            var center: CLLocation?
-            if let parsed = parseRegion(regionObj) {
-                request.region = parsed.region
-                center = parsed.center
-            }
-
+            let (request, center) = placesRequest(query: query, region: regionObj, maxDistanceKm: maxDistanceKm)
             let search = MKLocalSearch(request: request)
             self.currentSearch = search
             search.start { response, error in

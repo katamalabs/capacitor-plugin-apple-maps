@@ -333,6 +333,15 @@ class CapacitorAppleMapsTests: XCTestCase {
         XCTAssertTrue(withinDistance(maxKm: 800, from: nil, to: saoPaulo))
     }
 
+    // MARK: - Search region priority
+
+    func testPlacesRegionPriorityIsRequiredOnlyWithADistanceLimit() throws {
+        guard #available(iOS 18.0, *) else { throw XCTSkip("regionPriority needs iOS 18") }
+        XCTAssertEqual(placesRegionPriority(maxDistanceKm: 15), .required)
+        XCTAssertEqual(placesRegionPriority(maxDistanceKm: nil), .default)
+        XCTAssertEqual(placesRegionPriority(maxDistanceKm: 0), .default)
+    }
+
     // MARK: - Search failures
 
     func testSearchFailureResolvesNoErrorAndNoMatches() {
